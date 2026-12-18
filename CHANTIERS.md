@@ -9,6 +9,7 @@
 
 ## Restant, par priorité — tout côté utilisateur
 
+00. **Intrusion chez Alwaysdata (15-16/12/2026, mail reçu le 18/12)** : accès à toutes les données des serveurs, secrets extraits de façon ciblée, profil et IBAN du compte accessibles ; aucune récupération de fichiers ou de bases observée par Alwaysdata (déclaré, non vérifié). À faire par l'utilisateur, dans l'ordre : mot de passe du compte Alwaysdata (+ double authentification) ; `~/.ssh/authorized_keys` du compte `wooclight` relu (aucune clé inconnue) puis nouvelle clé de déploiement (secret GitHub `ALWAYSDATA_SSH_KEY`) ; `configurer.php` relancé en SSH (nouveau mot de passe animateur et nouveau `secret`, ce qui déconnecte les appareils) ; tout autre jeton déposé sur le serveur. Surveillance repondsici.fr : 4 échecs « Could not resolve host » du 16/12 15:38 au 17/12 18:29 UTC, rétablie le 18/12 10:48 UTC (lien avec l'incident probable, non prouvé). Le registre (`docs/registre-traitement.md`) est à compléter de l'incident une fois les mesures prises.
 0. **Partenaires (26/10/2026)** : relire et valider `docs/registre-traitement.md`
    (durée) et « Confidentialité » d'`index.php` ; coller
    audit Codex rendu le 26/10/2026 sur `d70a931`, 7 points vérifiés et corrigés le
