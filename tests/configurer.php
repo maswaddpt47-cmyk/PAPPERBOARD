@@ -12,8 +12,8 @@ mkdir("$home/www", 0700, true);
 copy("$root/configurer.php", "$home/www/configurer.php");
 copy("$root/config.sample.php", "$home/www/config.sample.php");
 
-$run = function (string $answers) use ($home): array {
-    $cmd = 'cd ' . escapeshellarg("$home/www") . ' && HOME=' . escapeshellarg($home) . ' php configurer.php';
+$run = function (string $answers, string $args = '') use ($home): array {
+    $cmd = 'cd ' . escapeshellarg("$home/www") . ' && HOME=' . escapeshellarg($home) . ' php configurer.php' . $args;
     $p = proc_open($cmd, [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     fwrite($pipes[0], $answers);
     fclose($pipes[0]);
@@ -51,6 +51,11 @@ $shown = shell_exec('WOOCLIGHT_CONFIG=' . escapeshellarg("$home/www/config.php")
 check($shown === 'https://repondsici.fr/K7M3P|https://exemple.org/wl/?s=K7M3P', 'projection : adresse courte du domaine court, QR sur l\'adresse publique');
 [$rc] = $run("n\n\n-\n\n\n");
 check($rc === 0 && (require "$home/www/config.php")['short_url'] === '', 'adresse courte retirée par « - »');
+// --nouveau-secret (18/12/2026, intrusion chez l'hébergeur) : secret changé, le reste gardé.
+[$rc] = $run("n\n\n\n\n\n", ' --nouveau-secret');
+$cfg3 = require "$home/www/config.php";
+check($rc === 0 && strlen($cfg3['secret']) === 64 && $cfg3['secret'] !== $secret && $cfg3['admin_hash'] === $cfg['admin_hash'] && $cfg3['purge_days'] === 7,
+    'nouveau secret : secret renouvelé, mot de passe et réglages conservés');
 
 exec('rm -rf ' . escapeshellarg(dirname($home)));
 finish('configurer');

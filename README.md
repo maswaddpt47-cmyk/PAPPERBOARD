@@ -183,7 +183,9 @@ caractères au moins), l'adresse publique (Entrée pour accepter celle proposée
 le responsable et l'adresse de contact affichés aux participants. Elle crée
 `config.php` (droits 600), le secret et le dossier des données hors du site,
 puis affiche **CONFIG OK**. Relançable à tout moment pour changer le mot de
-passe ou les mentions : le secret et les sessions sont conservés.
+passe ou les mentions : le secret et les sessions sont conservés. Après une fuite
+possible du serveur : `php ~/www/configurer.php --nouveau-secret` renouvelle aussi le
+secret (les appareils connectés devront rejoindre à nouveau).
 
 Le mot de passe ne doit jamais être envoyé à une IA ni écrit dans le dépôt.
 

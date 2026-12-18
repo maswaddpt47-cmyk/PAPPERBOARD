@@ -3,6 +3,8 @@
 // Pose les questions (mot de passe masqué), crée config.php à partir de
 // config.sample.php, génère le secret et le dossier des données, puis vérifie.
 // Ligne de commande seulement : refusé depuis le web (et par .htaccess).
+// `php configurer.php --nouveau-secret` renouvelle aussi le secret (après une fuite
+// possible du serveur : jetons des appareils et protections CSRF invalidés).
 
 declare(strict_types=1);
 
@@ -64,7 +66,7 @@ $contact = ask('Adresse de contact affichée [Entrée = ' . (($old['contact'] ??
 
 $values = [
     'admin_hash' => $hash,
-    'secret' => strlen((string)($old['secret'] ?? '')) >= 32 ? $old['secret'] : bin2hex(random_bytes(32)),
+    'secret' => !in_array('--nouveau-secret', $argv, true) && strlen((string)($old['secret'] ?? '')) >= 32 ? $old['secret'] : bin2hex(random_bytes(32)),
     'data_dir' => (string)($old['data_dir'] ?? '') !== '' && !str_contains((string)$old['data_dir'], 'COMPTE')
         ? $old['data_dir'] : "$home/wooclight-data",
     'base_url' => rtrim($url, '/'),
