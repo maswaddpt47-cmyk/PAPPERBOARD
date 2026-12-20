@@ -297,3 +297,10 @@ Règle 22 : ne pas reproposer une piste écartée sans fait nouveau. Les deux pi
 *Proposée, en attente depuis le 02/11/2026* : défis prêts par thème récurrent (Mon espace santé, Ameli…), menus à valider sur les vrais sites. « ✨ Défi sur mesure » existe déjà, fonctions en essai.
 *Écartées* : 16/11/2026 — « Groupe suivant » : Dupliquer suffit ; passer/désactiver une question : Terminer suffit, une question sans réponse ne fausse pas les autres chiffres. 15/11/2026 — dossiers dans les archives : Partenaires suffit ; Terminés et Archivés réunis. 02/11/2026 — filtrer les défis prêts par thème : inutile avec deux défis.
 17/10/2026 — notes privées par question : l’utilisateur anime seul, risque de fuite dans projection/archive/export ; ne pas reproposer sans fait nouveau. 15/10/2026 — génération par API : l’utilisateur y renonce, le copier-coller suffit.
+
+## Retest du 20/12/2026 — reprise ciblée
+Version testée : 9b8b8c8c7de7c949cb2df7631aed555fbbc4bccc
+Données : fictives
+Verdict : partiel
+Preuves : diff depuis 5b342c8 : seul configurer.php modifie le fonctionnement (--nouveau-secret) ; import, export, API, stockage, sauvegarde et déploiement inchangés. Test isolé PHP 8.4.27 : 13 contrôles réussis, configuration, chemin et octets du stockage fictif conservés lors des relances ordinaire et avec rotation ; atelier, archive, trois votes et préférences relus par les fonctions applicatives ; droits 600 fictifs vérifiés. CI existante du SHA : https://github.com/maswaddpt47-cmyk/PAPPERBOARD/actions/runs/50324153604 réussie, dont 16 contrôles de configuration, sans relance ; restauration complète non rejouée, chaîne inchangée.
+Limites : accès de secours actuel et copie hébergeur cohérente incluant stockage et configuration non confirmés ; droits, HTTPS et purge de production non retestés (déploiement/HTTPS vérifiés par la CI du 18/12, pas preuve actuelle). Le paquet FTP exclut données et config.php ; aucune sauvegarde réelle ni aucun fichier d’usager lu, aucune intervention sur les données de production.
